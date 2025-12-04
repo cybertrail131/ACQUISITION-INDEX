@@ -8,6 +8,66 @@
   const clearAllBtn = document.getElementById("clear-all");
   const template = document.getElementById("target-template");
 
+  // Hard-coded initial subjects (the ones from your screenshot)
+  const defaultSubjects = [
+    {
+      id: "HX-25-12-6736",
+      name: "JANUS MONTGOMERY",
+      alias: "The Office Worker",
+      lastSeen: "Dec 03, 2025 – 22:41, FIB Tower",
+      status: "Active",
+      photoUrl:
+        "https://r2.fivemanage.com/JikmA98OLwrm6uaoFEtPP/FqCukw7db5LJ.webp",
+      notes:
+        "Follows Morag like glue, seems to piss off Shermann Justiss. More to come.",
+      createdAt: "2025-12-03T22:41:00.000Z",
+    },
+    {
+      id: "HX-25-12-0052",
+      name: "MORAG GOUL",
+      alias: "Assistant Director",
+      lastSeen: "Dec 03, 2025 – 22:41, FIB Tower",
+      status: "Active",
+      photoUrl: "https://kappa.lol/CQaYGR",
+      notes: "Become a Monkey, more details to come…",
+      createdAt: "2025-12-03T22:41:00.000Z",
+    },
+    {
+      id: "HX-25-12-9803",
+      name: "NEGAN WALKER",
+      alias: "The Australian Agent",
+      lastSeen: "Dec 04, 2025 – 22:41, FIB Tower",
+      status: "Active",
+      photoUrl:
+        "https://r2.fivemanage.com/JikmA98OLwrm6uaoFEtPP/SWAtSf94QPmh.webp",
+      notes: "More to come…",
+      createdAt: "2025-12-04T22:41:00.000Z",
+    },
+    {
+      id: "HX-25-12-0256",
+      name: "ALEXIS RYLEE",
+      alias: "Captain ERP",
+      lastSeen: "Dec 04, 2025 – 22:41, Marshal Station, Roxwood",
+      status: "Active",
+      photoUrl:
+        "https://r2.fivemanage.com/JikmA98OLwrm6uaoFEtPP/FqttvbGTMJd3.webp",
+      notes:
+        "Aggressive with arrests. Wants blood yet hangs out with the misfits. Love subpoenas, yet they do nothing. Strong, but weak.",
+      createdAt: "2025-12-04T22:41:00.000Z",
+    },
+    {
+      id: "HX-25-12-3681",
+      name: "MAMA NAPPS",
+      alias: "Red",
+      lastSeen: "Dec 04, 2025 – 22:41, Sandy Shores",
+      status: "Active",
+      photoUrl: "https://r2.fivemanage.com/image/2TGKWE8fo0Tk.webp",
+      notes:
+        "Drives in stolen vehicles, and friends. Seems to work with numerous individuals hand-in-hand to solve investigations. Goes by Red, can be found on top of the bridge by the airport.",
+      createdAt: "2025-12-04T22:41:00.000Z",
+    },
+  ];
+
   if (!form || !listEl || !template) return;
 
   // Display a "compiled" timestamp to make the page feel like a captured document
@@ -116,7 +176,13 @@
     }
   }
 
+  // Merge hard-coded defaults with anything already saved in this browser.
+  // This keeps your “core cast” visible even if storage is cleared on another machine.
   let subjects = loadFromStorage();
+  const existingIds = new Set(subjects.map((s) => s.id));
+  const mergedDefaults = defaultSubjects.filter((s) => !existingIds.has(s.id));
+  subjects = [...mergedDefaults, ...subjects];
+  saveToStorage(subjects);
   renderList(subjects);
 
   form.addEventListener("submit", (evt) => {
